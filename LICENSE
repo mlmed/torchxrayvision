@@ -1,12 +1,16 @@
 Licenses vary by subpackage 
 
-# Main library (https://www.apache.org/licenses/LICENSE-2.0)
-xrv.models:  
+# Main library Apache 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+xrv.models
 xrv.autoencoders
 xrv.datasets
 xrv.utils
 testing code
 sample notebooks
+
+# Main library weights CC-BY (https://creativecommons.org/licenses/by/4.0)
+xrv.models
+xrv.autoencoders
 
 # Baseline models (check each model's license)
 xrv.baseline_models
