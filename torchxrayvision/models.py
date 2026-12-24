@@ -501,7 +501,7 @@ def op_norm(outputs, op_threshs):
     op_threshs = op_threshs.expand(outputs.shape[0], -1)
 
     # initial values will be 0.5
-    outputs_new = torch.zeros(outputs.shape, device=outputs.device) + 0.5
+    outputs_new = torch.full_like(outputs, 0.5)
 
     # only select non-nan elements otherwise the gradient breaks
     mask_leq = (outputs < op_threshs) & ~torch.isnan(op_threshs)
