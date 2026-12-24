@@ -101,3 +101,19 @@ def test_normalization_check():
             model(test_x)
             assert xrv.utils.warning_log['norm_correct'] == True, ra
 
+
+
+def test_op_norm_dtype():
+    op_threshs = torch.tensor([0.1, float("nan"), 0.3])
+    outputs = torch.tensor([[0.05, 0.5, 0.9]])
+    expected = torch.tensor([[0.25, 0.5, 1 - 0.1 / 1.4]])
+
+    for dtype in [torch.float32, torch.float64]:
+        normed = xrv.models.op_norm(outputs.to(dtype), op_threshs.to(dtype))
+        assert normed.dtype == dtype
+        assert torch.allclose(normed, expected.to(dtype))
+
+    # a model converted with .double() should still run
+    model = xrv.models.DenseNet(num_classes=3, op_threshs=op_threshs).double().eval()
+    pred = model(torch.zeros(1, 1, 64, 64, dtype=torch.float64))
+    assert pred.dtype == torch.float64
